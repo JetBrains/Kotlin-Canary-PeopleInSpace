@@ -1,3 +1,8 @@
+import org.jetbrains.kotlin.gradle.dsl.HasConfigurableKotlinCompilerOptions
+import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidExtension
+import org.jetbrains.kotlin.gradle.dsl.KotlinJvmExtension
+import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
+
 plugins {
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.ksp) apply false
@@ -9,4 +14,41 @@ plugins {
     alias(libs.plugins.shadowPlugin) apply false
     alias(libs.plugins.compose.compiler) apply false
     alias(libs.plugins.jetbrainsCompose) apply false
+}
+
+fun HasConfigurableKotlinCompilerOptions<*>.configureCompilerOptions() {
+    compilerOptions {
+        val kotlin_api_version: String? by project
+        val kotlin_language_version: String? by project
+
+        kotlin_language_version?.let {
+            println("[${project.name}] Custom LanguageVersion: $it")
+            languageVersion.set(org.jetbrains.kotlin.gradle.dsl.KotlinVersion.fromVersion(it))
+        }
+
+        kotlin_api_version?.let {
+            println("[${project.name}] Custom ApiVersion: $it")
+            apiVersion.set(org.jetbrains.kotlin.gradle.dsl.KotlinVersion.fromVersion(it))
+        }
+
+        freeCompilerArgs.add("-Xpartial-linkage-loglevel=ERROR")
+    }
+}
+
+subprojects {
+    pluginManager.withPlugin("org.jetbrains.kotlin.jvm") {
+        configure<KotlinJvmExtension> {
+            configureCompilerOptions()
+        }
+    }
+    pluginManager.withPlugin("org.jetbrains.kotlin.multiplatform") {
+        configure<KotlinMultiplatformExtension> {
+            configureCompilerOptions()
+        }
+    }
+    pluginManager.withPlugin("org.jetbrains.kotlin.android") {
+        configure<KotlinAndroidExtension> {
+            configureCompilerOptions()
+        }
+    }
 }

@@ -4,6 +4,9 @@ pluginManagement {
             google()
             mavenCentral()
             gradlePluginPortal()
+
+            val kotlin_repo_url: String? by settings
+            kotlin_repo_url?.let { maven(it) }
         }
     }
 
@@ -26,3 +29,19 @@ include(":common")
 include(":backend")
 include(":graphql-server")
 include(":mcp-server")
+
+dependencyResolutionManagement {
+    versionCatalogs {
+        create("libs") {
+            val kotlin_version: String? by settings
+            if (kotlin_version != null) {
+                version("kotlin", kotlin_version)
+            }
+
+            val ksp_version: String? by settings
+            if (ksp_version != null) {
+                version("ksp", ksp_version)
+            }
+        }
+    }
+}
