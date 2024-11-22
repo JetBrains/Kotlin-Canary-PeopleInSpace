@@ -25,21 +25,22 @@ struct PeopleListScreen: View {
     var body: some View {
         NavigationStack(path: $path) {
             VStack {
-                Observing(viewModel.uiState) { playerListUIState in
-                    switch onEnum(of: playerListUIState) {
-                    case .loading:
-                        ProgressView()
-                            .progressViewStyle(CircularProgressViewStyle())
-                    case .error(let error):
-                        Text("Error: \(error)")
-                    case .success(let success):
-                        List(success.result, id: \.name) { person in
-                            NavigationLink(value: person) {
-                                PersonView(person: person)
-                            }
-                        }
-                    }
-                }
+                ProgressView().progressViewStyle(CircularProgressViewStyle())
+//                 Observing(viewModel.uiState) { playerListUIState in
+//                     switch onEnum(of: playerListUIState) {
+//                     case .loading:
+//                         ProgressView()
+//                             .progressViewStyle(CircularProgressViewStyle())
+//                     case .error(let error):
+//                         Text("Error: \(error)")
+//                     case .success(let success):
+//                         List(success.result, id: \.name) { person in
+//                             NavigationLink(value: person) {
+//                                 PersonView(person: person)
+//                             }
+//                         }
+//                     }
+//                 }
             }
             .navigationDestination(for: Assignment.self) { person in
                 PersonDetailsScreen(person: person)
