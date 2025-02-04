@@ -1,6 +1,5 @@
 plugins {
     kotlin("multiplatform")
-    application
     kotlin("plugin.serialization")
     id("com.github.johnrengelman.shadow")
 }
@@ -8,7 +7,11 @@ plugins {
 
 kotlin {
     jvm() {
-        withJava()
+        binaries {
+            executable{
+                mainClass.set("ServerKt")
+            }
+        }
     }
 
     sourceSets {
@@ -27,8 +30,4 @@ kotlin {
             implementation(projects.common)
         }
     }
-}
-
-application {
-    mainClass.set("ServerKt")
 }
