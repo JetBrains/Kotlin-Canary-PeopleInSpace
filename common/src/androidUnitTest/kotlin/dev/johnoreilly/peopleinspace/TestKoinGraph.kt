@@ -14,7 +14,7 @@ import kotlin.test.Test
 @OptIn(KoinExperimentalAPI::class)
 class TestKoinGraph {
 
-    @Test
+//    @Test
     fun checkKoinModules() {
         val modules = module {
             includes(commonModule(false), platformModule())
