@@ -61,7 +61,8 @@ kotlin {
 
             api(libs.koin.core)
             implementation(libs.koin.compose.multiplatform)
-            implementation(libs.koin.test)
+            // WA for https://youtrack.jetbrains.com/issue/KT-78699
+//            implementation(libs.koin.test)
 
             api(libs.kermit)
 
