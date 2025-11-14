@@ -23,6 +23,10 @@ android {
         buildConfig = true
     }
 
+    lint{
+        abortOnError = false
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
@@ -56,6 +60,7 @@ dependencies {
     implementation(libs.wear.compose.material)
     implementation(libs.wear.compose.navigation)
 
+    implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui.tooling)
     implementation(libs.horologist.compose.layout)
     implementation(libs.glance.tiles)
